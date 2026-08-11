@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación para administrar una lista de tareas pendientes">
+  <title>Todo List</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <p class="eyebrow">Organiza tu día</p>
+      <h1>Todo List</h1>
+      <p class="subtitle">Mantén tus tareas pendientes bajo control.</p>
+    </header>
+
+    <section class="task-creator" aria-labelledby="new-task-title">
+      <h2 id="new-task-title">Nueva tarea</h2>
+      <form id="task-form" novalidate>
+        <label class="sr-only" for="task-input">Descripción de la nueva tarea</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="100"
+          placeholder="Ej.: Estudiar para la prueba"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Agregar tarea</button>
+      </form>
+      <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard" aria-label="Resumen de tareas">
+      <article class="stat-card">
+        <span class="stat-label">Total</span>
+        <strong id="total-count">0</strong>
+      </article>
+      <article class="stat-card completed-card">
+        <span class="stat-label">Realizadas</span>
+        <strong id="completed-count">0</strong>
+      </article>
+      <article class="stat-card pending-card">
+        <span class="stat-label">Pendientes</span>
+        <strong id="pending-count">0</strong>
+      </article>
+    </section>
+
+    <section class="tasks-section" aria-labelledby="tasks-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tu progreso</p>
+          <h2 id="tasks-title">Lista de tareas</h2>
+        </div>
+        <span id="progress-text" class="progress-text">0% completado</span>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <span id="progress-bar" class="progress-bar"></span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Tarea</th>
+              <th scope="col" class="center">Lista</th>
+              <th scope="col" class="center">Eliminar</th>
+            </tr>
+          </thead>
+          <tbody id="task-list"></tbody>
+        </table>
+        <p id="empty-state" class="empty-state" hidden>
+          No hay tareas pendientes. Agrega una para comenzar.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

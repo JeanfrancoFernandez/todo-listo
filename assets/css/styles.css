@@ -1,0 +1,254 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #17251d;
+  background: #eef4ef;
+  --green-900: #163c2b;
+  --green-700: #21784c;
+  --green-600: #2e9361;
+  --green-100: #dff3e6;
+  --cream: #fbfcf9;
+  --border: #d9e4dc;
+  --muted: #66766c;
+  --danger: #c23d3d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(circle at top left, rgb(95 170 117 / 18%), transparent 32rem),
+    #eef4ef;
+}
+
+button, input { font: inherit; }
+
+.todo-app {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgb(22 60 43 / 8%);
+  border-radius: 20px;
+  background: var(--cream);
+  box-shadow: 0 24px 70px rgb(31 67 45 / 15%);
+}
+
+.app-header {
+  padding: 2.5rem 3rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700));
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #80d29f;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 0.4rem; font-size: clamp(2.25rem, 7vw, 3.6rem); line-height: 1; }
+.subtitle { margin-bottom: 0; color: #d6e9dc; }
+
+.task-creator { padding: 2rem 3rem 1.25rem; }
+.task-creator h2 { margin-bottom: 0.8rem; font-size: 1rem; }
+
+form { display: flex; gap: 0.75rem; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #c8d7cd;
+  border-radius: 10px;
+  color: #17251d;
+  background: #fff;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgb(46 147 97 / 14%);
+}
+
+form button {
+  min-height: 48px;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--green-700);
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+form button:hover { background: var(--green-900); }
+form button:active { transform: translateY(1px); }
+
+.form-message {
+  min-height: 1.1rem;
+  margin: 0.55rem 0 0;
+  color: var(--danger);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0 3rem 2rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.stat-card strong { color: var(--green-900); font-size: 1.75rem; }
+.stat-label { color: var(--muted); font-size: 0.88rem; font-weight: 750; }
+.completed-card { background: var(--green-100); }
+.pending-card { background: #fff6db; }
+
+.tasks-section {
+  padding: 2rem 3rem 3rem;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-heading h2 { margin-bottom: 0; font-size: 1.65rem; }
+.progress-text { color: var(--muted); font-size: 0.88rem; font-weight: 700; }
+
+.progress-track {
+  height: 8px;
+  margin: 1rem 0 1.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9efeb;
+}
+
+.progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green-600);
+  transition: width 250ms ease;
+}
+
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid #e5ece7;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+th:first-child, td:first-child { width: 72px; }
+.center { width: 88px; text-align: center; }
+.task-description { font-weight: 600; overflow-wrap: anywhere; }
+.task-completed .task-description { color: #7b8980; text-decoration: line-through; }
+
+.complete-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green-700);
+  cursor: pointer;
+}
+
+.delete-button {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  color: var(--danger);
+  background: #fae8e8;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.delete-button:hover { color: #fff; background: var(--danger); }
+
+.empty-state {
+  margin: 1.5rem 0 0;
+  padding: 1.5rem;
+  border: 1px dashed #bfd0c4;
+  border-radius: 12px;
+  color: var(--muted);
+  background: #f7faf7;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  body { padding: 0; }
+  .todo-app { min-height: 100vh; border: 0; border-radius: 0; }
+  .app-header, .task-creator, .tasks-section { padding-right: 1.25rem; padding-left: 1.25rem; }
+  .dashboard { grid-template-columns: 1fr; padding-right: 1.25rem; padding-left: 1.25rem; }
+  form { flex-direction: column; }
+  .section-heading { align-items: start; flex-direction: column; gap: 0.4rem; }
+  .table-wrapper { overflow: visible; }
+  thead { display: none; }
+  tbody { display: grid; gap: 0.75rem; }
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px 48px;
+    grid-template-areas:
+      "id completed delete"
+      "task completed delete";
+    align-items: center;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+  }
+  tbody td { width: auto; padding: 0.1rem 0.25rem; border: 0; }
+  tbody td:nth-child(1) { grid-area: id; color: var(--muted); font-size: 0.75rem; font-weight: 750; }
+  tbody td:nth-child(1)::before { content: "ID "; }
+  tbody td:nth-child(2) { grid-area: task; padding-top: 0.3rem; }
+  tbody td:nth-child(3) { grid-area: completed; }
+  tbody td:nth-child(4) { grid-area: delete; }
+  .center { text-align: center; }
+}
